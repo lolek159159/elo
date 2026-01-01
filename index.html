@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odtwarzacz Google Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Odtwarzacz Google Drive</h1>
+            <p class="subtitle">Wklej link do filmu z Google Drive i oglądaj bez pobierania</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="driveLink" placeholder="Wklej link do Google Drive tutaj...">
+                <button onclick="loadVideo()">▶ Odtwórz</button>
+            </div>
+        </div>
+
+        <div class="error" id="errorMsg"></div>
+
+        <div class="video-wrapper" id="videoWrapper">
+            <div class="video-container" id="videoContainer">
+                <div class="placeholder">
+                    <div class="placeholder-icon">📽️</div>
+                    <p>Wklej link Google Drive powyżej</p>
+                    <small>Film zostanie odtworzony tutaj</small>
+                </div>
+            </div>
+            <button class="fullscreen-icon" id="fullscreenBtn" onclick="enterFullscreen()" style="display: none;"
+                title="Pełny ekran">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Jak używać:</h3>
+            <ol>
+                <li>Otwórz Google Drive i znajdź swój film</li>
+                <li>Kliknij prawym przyciskiem → <strong>Udostępnij</strong></li>
+                <li>Zmień dostęp na <strong>"Każdy z linkiem"</strong></li>
+                <li>Skopiuj link i wklej go powyżej</li>
+                <li>Kliknij <strong>Odtwórz</strong></li>
+            </ol>
+            <p class="formats-info">
+                <strong>Obsługiwane formaty linków:</strong><br>
+                <code>https://drive.google.com/file/d/ID_PLIKU/view</code><br>
+                <code>https://drive.google.com/open?id=ID_PLIKU</code>
+            </p>
+        </div>
+
+        <footer>
+            <p>© 2024 Odtwarzacz Google Drive</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
